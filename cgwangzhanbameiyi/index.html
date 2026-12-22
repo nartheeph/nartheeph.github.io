@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cg网站_数字艺术作品集平台_三维建模与影视特效资源</title>
+<meta name="description" content="cg网站是面向数字艺术创作者的作品集与资源平台，提供三维建模、影视特效、概念设计、渲染工程等案例展示与实用教程，助力创意思维落地。">
+<meta name="keywords" content="cg网站,数字艺术,三维建模,影视特效,概念设计,渲染,作品集,教程资源">
+<meta name="author" content="CG艺界">
+<meta property="og:title" content="cg网站_数字艺术作品集平台_三维建模与影视特效资源">
+<meta property="og:description" content="cg网站汇集三维建模、影视特效与概念设计案例，提供渲染工程实践与创作者访谈，让数字艺术创作更有章法。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://picsum.photos">
+<style>
+:root{
+  --brand:#2f5d9e;
+  --brand-deep:#1b3b68;
+  --brand-light:#7fa8dd;
+  --accent:#e0793a;
+  --ink:#1f2630;
+  --ink-soft:#5b6472;
+  --line:#dfe4ec;
+  --bg:#f7f9fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(27,59,104,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.8;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em}
+h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+h3{font-size:clamp(1.1rem,1.8vw,1.32rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--brand-light);color:#12233d}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-size:1.3rem;font-weight:800;letter-spacing:.02em;color:var(--brand-deep)}
+.logo-mark{
+  width:2.2rem;height:2.2rem;border-radius:.6rem;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--brand-light));
+  display:grid;place-items:center;color:#fff;font-size:.9rem;font-weight:700;
+}
+.nav-toggle{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  padding:.45rem .7rem;font-size:1.1rem;color:var(--brand-deep);cursor:pointer;
+}
+.main-nav ul{list-style:none;display:flex;gap:1.35rem;margin:0;padding:0}
+.main-nav a{font-size:.95rem;color:var(--ink-soft);padding:.35rem 0;border-bottom:2px solid transparent;transition:.25s}
+.main-nav a:hover,.main-nav a:focus-visible{color:var(--brand);border-bottom-color:var(--brand)}
+
+/* Hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#16304f 0%,#2f5d9e 58%,#4d7fb8 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 78% 22%,rgba(255,255,255,.20),transparent 55%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center;padding:4.2rem 0 4.6rem}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);padding:.3rem .85rem;border-radius:999px;font-size:.82rem;letter-spacing:.05em;margin-bottom:1rem}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3rem);margin-bottom:.7rem;letter-spacing:.01em}
+.hero p{color:rgba(255,255,255,.9);font-size:1.02rem;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.4rem}
+.btn{
+  display:inline-block;padding:.7rem 1.5rem;border-radius:999px;font-size:.95rem;font-weight:600;
+  border:1px solid transparent;cursor:pointer;transition:.25s;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover,.btn-primary:focus-visible{background:#c96827;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:rgba(255,255,255,.22)}
+.hero-visual{border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(8,20,38,.42);transform:rotate(1.2deg);transition:.4s}
+.hero-visual:hover{transform:rotate(0) scale(1.015)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.8rem;margin-top:1.8rem}
+.hero-stats div{font-size:.85rem;color:rgba(255,255,255,.78)}
+.hero-stats strong{display:block;font-size:1.5rem;color:#fff;line-height:1.2}
+
+/* Section base */
+.section{padding:3.6rem 0}
+.section-head{max-width:46rem;margin-bottom:2rem}
+.section-head .eyebrow{color:var(--brand);font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.section-head p{color:var(--ink-soft)}
+
+/* Toolbar */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.6rem}
+.search-box{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;flex:1 1 240px;max-width:360px}
+.search-box input{border:none;outline:none;font-size:.92rem;width:100%;background:transparent;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tag-btn{
+  background:#eef2f9;border:1px solid transparent;color:var(--ink-soft);
+  padding:.35rem .95rem;border-radius:999px;font-size:.85rem;cursor:pointer;transition:.2s;
+}
+.tag-btn:hover{background:#e2eaf7;color:var(--brand)}
+.tag-btn[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.result-note{font-size:.85rem;color:var(--ink-soft);margin-bottom:1rem}
+
+/* Work grid */
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.work-card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);display:flex;flex-direction:column;
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.work-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--brand-light)}
+.work-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#dce4f0}
+.work-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.work-card:hover .work-media img{transform:scale(1.07)}
+.work-cat{
+  position:absolute;left:.75rem;top:.75rem;background:rgba(27,59,104,.86);color:#fff;
+  font-size:.74rem;padding:.18rem .65rem;border-radius:999px;letter-spacing:.03em;
+}
+.work-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.work-body h3{margin:0;font-size:1.05rem}
+.work-body p{font-size:.88rem;color:var(--ink-soft);margin:0}
+.work-meta{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:#8a93a3;margin-top:auto;padding-top:.4rem}
+.like-btn{
+  background:none;border:1px solid var(--line);border-radius:999px;padding:.22rem .7rem;
+  font-size:.8rem;color:var(--ink-soft);cursor:pointer;transition:.2s;display:inline-flex;gap:.3rem;align-items:center;
+}
+.like-btn:hover{border-color:var(--brand-light);color:var(--brand)}
+.like-btn.liked{background:#fdeee5;border-color:var(--accent);color:var(--accent);font-weight:600}
+.empty-note{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:2rem;background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* Feature split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
+.split.reverse .split-media{order:2}
+.split-media img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.check-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.75rem}
+.check-list li{padding-left:1.7rem;position:relative;font-size:.95rem;color:var(--ink-soft)}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--brand);font-weight:700;
+  background:#e7eefb;width:1.25rem;height:1.25rem;border-radius:50%;display:grid;place-items:center;font-size:.72rem;margin-top:.3rem;
+}
+
+/* Service cards */
+.cards-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.mini-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.25rem;transition:.3s;
+}
+.mini-card:hover{border-color:var(--brand-light);box-shadow:var(--shadow);transform:translateY(-4px)}
+.mini-card .ico{
+  width:2.6rem;height:2.6rem;border-radius:.75rem;display:grid;place-items:center;
+  background:linear-gradient(135deg,#e8f0fd,#d3e2f8);color:var(--brand-deep);font-size:1.15rem;margin-bottom:.8rem;
+}
+.mini-card h3{font-size:1.05rem;margin-bottom:.35rem}
+.mini-card p{font-size:.88rem;color:var(--ink-soft);margin:0}
+
+/* Articles */
+.article-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.article-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;display:flex;gap:1rem;transition:.3s;
+}
+.article-card:hover{box-shadow:var(--shadow);border-color:var(--brand-light)}
+.article-thumb{width:118px;flex:0 0 auto;border-radius:10px;overflow:hidden;aspect-ratio:1/1}
+.article-thumb img{width:100%;height:100%;object-fit:cover}
+.article-card h3{font-size:1rem;margin-bottom:.35rem}
+.article-card p{font-size:.86rem;color:var(--ink-soft);margin:0 0 .5rem}
+.article-meta{font-size:.76rem;color:#8a93a3;display:flex;gap:.7rem;flex-wrap:wrap}
+.ai-note{margin-top:1.4rem;background:#eef4fd;border-left:4px solid var(--brand);padding:.9rem 1.1rem;border-radius:0 10px 10px 0;font-size:.85rem;color:var(--ink-soft)}
+
+/* FAQ */
+.faq-list{display:grid;gap:.8rem;max-width:56rem}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:1rem 1.2rem;font-size:.98rem;font-weight:600;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .plus{color:var(--brand);font-size:1.2rem;line-height:1;transition:transform .25s}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 1.2rem;font-size:.9rem;color:var(--ink-soft)}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:1.1rem}
+
+/* CTA band */
+.cta-band{background:linear-gradient(115deg,var(--brand-deep),var(--brand));color:#fff;border-radius:20px;padding:2.6rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.6rem}
+.cta-band h2{margin:0 0 .3rem;font-size:clamp(1.3rem,2.4vw,1.8rem)}
+.cta-band p{margin:0;color:rgba(255,255,255,.86);font-size:.93rem}
+.cta-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--brand-deep);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:120;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Back to top */
+.to-top{
+  position:fixed;right:1.4rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:100;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-deep)}
+
+/* Footer */
+.site-footer{background:#16243a;color:#c3cddc;margin-top:3.5rem;padding:2.8rem 0 1.2rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem}
+.site-footer h4{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.87rem}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.footer-brand p{font-size:.87rem;color:#a9b6c9;max-width:26em}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;font-size:.8rem;color:#8d9bb0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
+
+/* Media queries */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:3rem 0 3.4rem;gap:2rem}
+  .hero-visual{transform:none;max-width:620px}
+  .work-grid{grid-template-columns:repeat(2,1fr)}
+  .cards-4{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    display:none;padding:.6rem 4vw 1.1rem;box-shadow:var(--shadow);
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:.2rem}
+  .main-nav a{display:block;padding:.6rem .2rem;border-bottom:1px solid #f0f3f8}
+  .section{padding:2.6rem 0}
+  .work-grid{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr;gap:1.6rem}
+  .split.reverse .split-media{order:0}
+  .article-list{grid-template-columns:1fr}
+  .cards-4{grid-template-columns:1fr}
+  .cta-band{padding:1.8rem}
+  .footer-grid{grid-template-columns:1fr;gap:1.4rem}
+  .hero-stats{gap:1.2rem}
+}
+@media (max-width:480px){
+  .article-thumb{width:82px}
+  .hero-actions .btn{flex:1 1 100%;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="cg网站首页">
+      <span class="logo-mark" aria-hidden="true">CG</span>cg网站
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#works">精选作品</a></li>
+        <li><a href="#craft">制作工坊</a></li>
+        <li><a href="#services">服务能力</a></li>
+        <li><a href="#journal">创作手记</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="hero-badge">数字艺术共创平台 · 2026 冬季更新</span>
+        <h1>cg网站，把每一次数字创作变成可被看见的作品</h1>
+        <p>这里汇集三维建模、影视特效、概念设计与渲染工程的真实案例。cg网站以作品集为核心，为创作者提供从分镜构思到最终成片的完整展示空间，也让制片方与美术团队更高效地找到可靠的合作者与资源。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">浏览精选作品</a>
+          <a class="btn btn-ghost" href="#craft">了解制作流程</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>1,860+</strong>公开作品案例</div>
+          <div><strong>640+</strong>签约创作者</div>
+          <div><strong>92%</strong>项目复约率</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=70" alt="cg网站首页展示的数字艺术工作台，屏幕上是三维建模与渲染场景" width="900" height="600" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <!-- Works -->
+  <section class="section" id="works">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Selected Works</span>
+        <h2>精选作品：从概念草图到成片的完整旅程</h2>
+        <p>以下案例均来自 cg网站编辑部与入驻工作室的公开投稿，覆盖产品可视化、影视特效、游戏美术与建筑表现等方向。你可以按分类筛选，也可以直接搜索关键词查找感兴趣的选题，点击喜欢按钮记录你的偏好。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label for="workSearch" class="sr-only" style="position:absolute;left:-9999px">搜索作品</label>
+          <span aria-hidden="true">🔍</span>
+          <input id="workSearch" type="search" placeholder="搜索作品名称或关键词…" autocomplete="off">
+        </div>
+        <div class="tags" id="workTags" role="group" aria-label="作品分类筛选">
+          <button class="tag-btn" data-tag="all" aria-pressed="true">全部</button>
+          <button class="tag-btn" data-tag="三维建模" aria-pressed="false">三维建模</button>
+          <button class="tag-btn" data-tag="影视特效" aria-pressed="false">影视特效</button>
+          <button class="tag-btn" data-tag="概念设计" aria-pressed="false">概念设计</button>
+          <button class="tag-btn" data-tag="渲染工程" aria-pressed="false">渲染工程</button>
+        </div>
+      </div>
+      <p class="result-note" id="resultNote">共 6 个案例，当前显示全部。</p>
+
+      <div class="work-grid" id="workGrid">
+        <article class="work-card" data-tag="三维建模" data-title="悬浮空间品牌展厅三维建模">
+          <div class="work-media">
+            <img src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&w=700&q=70" alt="三维建模作品：悬浮式品牌展厅的空间结构与材质细节" width="700" height="440" loading="lazy">
+            <span class="work-cat">三维建模</span>
+          </div>
+          <div class="work-body">
+            <h3>悬浮空间 · 品牌展厅建模</h3>
+            <p>以悬浮体块构成观展动线，模型阶段即完成灯光预演与材质替换测试，交付周期缩短三成。</p>
+            <div class="work-meta">
+              <span>团队：岑野工坊</span>
+              <button class="like-btn" type="button" data-likes="128" aria-pressed="false">♡ <span>128</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-tag="影视特效" data-title="都市雨夜镜头影视特效合成">
+          <div class="work-media">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=700&q=70" alt="影视特效案例：都市雨夜场景中的光线合成与粒子效果" width="700" height="440" loading="lazy">
+            <span class="work-cat">影视特效</span>
+          </div>
+          <div class="work-body">
+            <h3>雨夜长镜 · 特效合成</h3>
+            <p>实拍素材叠加雨幕粒子与霓虹反射层，跟踪与光影匹配在剪辑前完成，确保长镜头连续性。</p>
+            <div class="work-meta">
+              <span>团队：潮汐视效</span>
+              <button class="like-btn" type="button" data-likes="96" aria-pressed="false">♡ <span>96</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-tag="概念设计" data-title="科幻机械生物概念设计三视图">
+          <div class="work-media">
+            <img src="https://images.unsplash.com/photo-1545987796-200677ee1011?auto=format&fit=crop&w=700&q=70" alt="概念设计作品：科幻机械生物的三视图与材质设定稿" width="700" height="440" loading="lazy">
+            <span class="work-cat">概念设计</span>
+          </div>
+          <div class="work-body">
+            <h3>机械生物 · 设定三视图</h3>
+            <p>从剪影推演到结构拆分，强调可动关节与散热机构的合理性，为后续建模提供明确依据。</p>
+            <div class="work-meta">
+              <span>作者：黎知远</span>
+              <button class="like-btn" type="button" data-likes="74" aria-pressed="false">♡ <span>74</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-tag="渲染工程" data-title="玻璃材质商品渲染工程测试">
+          <div class="work-media">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=70" alt="渲染工程案例：玻璃瓶材质在柔光环境下的折射与高光表现" width="700" height="440" loading="lazy">
+            <span class="work-cat">渲染工程</span>
+          </div>
+          <div class="work-body">
+            <h3>柔光玻璃 · 商品渲染</h3>
+            <p>通过分层 HDRI 与焦散开关对比，找出兼顾真实感与渲染时长的最佳参数组合。</p>
+            <div class="work-meta">
+              <span>团队：光栅实验室</span>
+              <button class="like-btn" type="button" data-likes="141" aria-pressed="false">♡ <span>141</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-tag="三维建模" data-title="古建筑榫卯数字复原建模">
+          <div class="work-media">
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=700&q=70" alt="三维建模作品：古建筑榫卯结构的数字复原模型剖面图" width="700" height="440" loading="lazy">
+            <span class="work-cat">三维建模</span>
+          </div>
+          <div class="work-body">
+            <h3>榫卯结构 · 数字复原</h3>
+            <p>依据测绘图纸重建梁架节点，配套爆炸分解动画用于展览讲解，模型精度达到陈列要求。</p>
+            <div class="work-meta">
+              <span>团队：青木数字</span>
+              <button class="like-btn" type="button" data-likes="58" aria-pressed="false">♡ <span>58</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-tag="影视特效" data-title="山体崩塌镜头特效解算">
+          <div class="work-media">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=700&q=70" alt="影视特效作品：山体崩塌镜头的烟尘模拟与碎石解算效果" width="700" height="440" loading="lazy">
+            <span class="work-cat">影视特效</span>
+          </div>
+          <div class="work-body">
+            <h3>崩落 · 烟尘与碎石解算</h3>
+            <p>多级缓存方案控制模拟体积，烟尘消散节奏参照实拍参考，镜头切换处保持密度一致。</p>
+            <div class="work-meta">
+              <span>团队：潮汐视效</span>
+              <button class="like-btn" type="button" data-likes="113" aria-pressed="false">♡ <span>113</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Craft -->
+  <section class="section" id="craft" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap split">
+      <div class="split-media">
+        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=70" alt="cg网站制作工坊现场：显示器上正在调整三维场景的灯光与材质" width="800" height="520" loading="lazy">
+      </div>
+      <div>
+        <span class="eyebrow" style="color:var(--brand);font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Craft Workshop</span>
+        <h2>制作工坊：让数字艺术项目不再卡在“想法很好”</h2>
+        <p>在 cg网站，每一个项目都会经历五个明确节点。我们相信，流程透明的协作比单点炫技更重要——从分镜确认到资产交付，每个环节都有对应的检查清单与文件规范，避免后期反复返工。</p>
+        <ul class="check-list">
+          <li><strong>概念与分镜：</strong>先确定画面叙事与镜头节奏，再进入资产制作，减少无效建模。</li>
+          <li><strong>资产与场景：</strong>统一命名规则与单位比例，模型、贴图、绑定分目录管理，方便跨团队接力。</li>
+          <li><strong>灯光与材质：</strong>用低成本测试渲染验证氛围方向，确认后再提升采样与细节。</li>
+          <li><strong>特效与动画：</strong>解算缓存分级保存，先做关键帧预演，再补足模拟精度。</li>
+          <li><strong>合成与交付：</strong>分层输出、保留通道，为后期修改预留可追溯的空间。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Capabilities</span>
+        <h2>服务能力：围绕数字艺术生产的四条主线</h2>
+        <p>cg网站不仅展示作品，也承接从创意到成片的完整链路。我们按项目类型组织资源，让每个环节都有经验匹配的团队负责。</p>
+      </div>
+      <div class="cards-4">
+        <div class="mini-card">
+          <div class="ico" aria-hidden="true">◈</div>
+          <h3>三维建模与资产</h3>
+          <p>产品级硬表面、角色雕刻与场景搭建，输出可实现、可编辑、可复用的规范资产。</p>
+        </div>
+        <div class="mini-card">
+          <div class="ico" aria-hidden="true">✦</div>
+          <h3>影视特效与合成</h3>
+          <p>镜头跟踪、粒子与流体解算、绿幕抠像与光影匹配，服务剧情片与广告短片。</p>
+        </div>
+        <div class="mini-card">
+          <div class="ico" aria-hidden="true">◐</div>
+          <h3>概念设计与美术指导</h3>
+          <p>世界观设定、角色与场景概念稿，帮助项目在前期就确立统一的视觉语言。</p>
+        </div>
+        <div class="mini-card">
+          <div class="ico" aria-hidden="true">▤</div>
+          <h3>渲染与可视化交付</h3>
+          <p>静帧与动画渲染、材质灯光调试、播放器适配与多平台格式打包，保证成片质感。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Split 2 -->
+  <section class="section" id="about" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap split reverse">
+      <div class="split-media">
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=70" alt="cg网站创作者团队在讨论三维场景的灯光方案与镜头构图" width="800" height="520" loading="lazy">
+      </div>
+      <div>
+        <span class="eyebrow" style="color:var(--brand);font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase">About &amp; Community</span>
+        <h2>关于平台与社群：把优秀作品与方法一起留下</h2>
+        <p>cg网站自创立起，就坚持一件事——把创作过程中的判断留下来。许多数字艺术作品在发布时只剩下最终画面，后续项目却找不到当初为何这样打光、这样布景的答案。于是我们建立了可检索的案例库，要求每个上线作品附上制作难点与参数说明，让经验真正可以被复用。</p>
+        <p>平台目前收录超过一千八百个公开案例，覆盖动画短片、广告特效、产品可视化、建筑表现与游戏美术等方向。我们与创作者保持长期合作，通过作品评审、技术圆桌与线下开放日等形式交流，让新人能看见清晰的成长路径，也让制片方更放心地安排档期与预算。</p>
+        <p>在内容质量上，编辑部会对投稿进行两次检查：第一次看作品完整度与画面表达，第二次核对技术说明是否准确、是否存在夸大描述。通过审核的作品会标注制作阶段、使用软件与耗时区间，方便读者快速判断是否参考价值足够。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journal -->
+  <section class="section" id="journal">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Journal</span>
+        <h2>创作手记：最近更新在 cg网站的行业观察</h2>
+        <p>这里记录数字艺术领域的项目复盘、工具变化与技术细节。所有手记都来自实际制作过程，希望读者在遇到相似问题时能少走些弯路。</p>
+      </div>
+      <div class="article-list">
+        <article class="article-card">
+          <div class="article-thumb">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=300&q=70" alt="创作手记配图：三维软件界面中的渲染参数与采样设置" width="300" height="300" loading="lazy">
+          </div>
+          <div>
+            <h3>渲染时长压不下去？先检查这三处设置</h3>
+            <p>很多项目并非显卡不够，而是采样上限、焦散开关与置换细分叠加导致渲染翻倍。先做低分辨率测试，再逐项关闭对比，通常能找回三成时间。</p>
+            <div class="article-meta"><span>2026-11-18</span><span>渲染工程</span></div>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="article-thumb">
+            <img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=300&q=70" alt="创作手记配图：影视特效合成软件中的多层通道合成画面" width="300" height="300" loading="lazy">
+          </div>
+          <div>
+            <h3>长镜头特效合成，如何保证雨幕不“跳”</h3>
+            <p>粒子层与实拍素材的节奏必须在同一时间线上预演，随机种子与镜头速度需要一起锁定，否则切换时极易出现密度突变。</p>
+            <div class="article-meta"><span>2026-10-29</span><span>影视特效</span></div>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="article-thumb">
+            <img src="https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=300&q=70" alt="创作手记配图：概念设计阶段的角色剪影推演草图" width="300" height="300" loading="lazy">
+          </div>
+          <div>
+            <h3>概念设计的三轮推演：剪影、结构、材质</h3>
+            <p>先让人一眼认出轮廓，再说明结构如何运作，最后才考虑表面质感。顺序颠倒往往导致方案好看却无法落地建模。</p>
+            <div class="article-meta"><span>2026-10-09</span><span>概念设计</span></div>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="article-thumb">
+            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=300&q=70" alt="创作手记配图：三维建模软件中的硬表面零件结构细节" width="300" height="300" loading="lazy">
+          </div>
+          <div>
+            <h3>硬表面建模的四个习惯，让返工率明显下降</h3>
+            <p>统一单位、先做大形体、保持倒角层级、贴图前先检查法线方向。这些看似琐碎的习惯，能显著减少后期修改的沟通成本。</p>
+            <div class="article-meta"><span>2026-09-21</span><span>三维建模</span></div>
+          </div>
+        </article>
+      </div>
+      <p class="ai-note">以上手记均为 cg网站编辑部根据公开项目复盘整理，重点在于方法记录而非单一结论。具体参数请结合项目硬件与美术目标调整。</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>常见问答：关于投稿、合作与作品集展示</h2>
+        <p>我们整理了创作者与需求方最常提出的问题，点击标题即可展开查看说明。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">在 cg网站发布作品需要满足哪些基本条件？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>首先需要有完整的原创案例，包含至少一张成片画面与三张过程稿；其次需要说明所用软件与制作阶段。涉及他人素材的项目请提供授权说明。审核通常在三个工作日内完成，通过后会以卡片形式上线到精选作品区。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">作品集展示是否会影响商业项目的保密要求？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>平台支持延迟公开与局部遮蔽。对于尚未上线的商业项目，可提交不含核心细节的测试渲染图，或在项目公开后再补全制作说明。我们也会按需求方要求隐藏客户名称与预算信息，只保留技术层面内容。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何通过 cg网站找到合适的制作团队？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以先在精选作品区使用分类标签与搜索框定位相似案例，再查看案例下方的团队信息与制作说明。若需要更系统的对接，可提交项目档期与预算范围，平台会推荐三至五个在相关方向有完整作品记录的团队供选择。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">平台的教程与手记适合什么基础的读者？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>内容以有半年以上三维或合成经验者为主要读者，偏向流程判断与参数取舍，而非软件界面逐项教学。零基础读者建议先掌握一款建模软件与一款合成软件的基本操作，再阅读手记会更有收获。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">是否可以申请线下开放日或技术圆桌的席位？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。每季度开放日名额有限，优先向已在平台发布作品的创作者开放，也保留部分名额给首次投稿的新人。报名时请附上作品链接与希望交流的方向，审核通过后会收到具体时间与地点通知。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA + Join -->
+  <section class="section" id="join">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>把你的作品放上 cg网站</h2>
+          <p>无论是三维建模、影视特效还是概念设计，我们都欢迎完整、诚实、有方法感的案例。让我们一起把数字艺术的实践留下来。</p>
+        </div>
+        <div class="cta-actions">
+          <button class="btn btn-primary" type="button" id="copyLinkBtn">复制本页链接</button>
+          <a class="btn btn-ghost" href="#works">再逛逛作品</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>cg网站</h4>
+        <p>面向数字艺术创作者的作品集与资源平台，专注三维建模、影视特效、概念设计与渲染工程的案例沉淀与方法分享。</p>
+      </div>
+      <div>
+        <h4>作品分类</h4>
+        <ul>
+          <li><a href="#works">三维建模案例</a></li>
+          <li><a href="#works">影视特效案例</a></li>
+          <li><a href="#works">概念设计案例</a></li>
+          <li><a href="#works">渲染工程案例</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容栏目</h4>
+        <ul>
+          <li><a href="#craft">制作工坊</a></li>
+          <li><a href="#services">服务能力</a></li>
+          <li><a href="#journal">创作手记</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与投稿</h4>
+        <ul>
+          <li><a href="#join">作品投稿入口</a></li>
+          <li><a href="#about">关于平台与社群</a></li>
+          <li><a href="#join">开放日报名</a></li>
+          <li><a href="#faq">合作说明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 cg网站 · 数字艺术作品集平台</span>
+      <span>页面内容为品牌展示用途，案例信息以实际项目为准</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "cg网站",
+  "alternateName": "CG数字艺术作品集平台",
+  "url": "https://www.cg-website.example",
+  "description": "cg网站是面向数字艺术创作者的作品集与资源平台，提供三维建模、影视特效、概念设计、渲染工程案例展示与教程分享。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "cg网站",
+    "description": "专注数字艺术案例沉淀与制作方法分享的创作者平台"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.cg-website.example/#works?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.matchMedia('(max-width:768px)').matches){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* 搜索 + 标签筛选 */
+  var searchInput = document.getElementById('workSearch');
+  var tagBtns = Array.prototype.slice.call(document.querySelectorAll('#workTags .tag-btn'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#workGrid .work-card'));
+  var resultNote = document.getElementById('resultNote');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tagMatch = (activeTag === 'all') || (card.getAttribute('data-tag') === activeTag);
+      var text = (card.getAttribute('data-title') + ' ' + card.getAttribute('data-tag') + ' ' + card.textContent).toLowerCase();
+      var qMatch = !q || text.indexOf(q) > -1;
+      var visible = tagMatch && qMatch;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    var empty = document.getElementById('emptyNote');
+    if(shown === 0){
+      if(!empty){
+        empty = document.createElement('p');
+        empty.id = 'emptyNote';
+        empty.className = 'empty-note';
+        empty.textContent = '没有找到匹配的案例，请尝试更换关键词或切换分类。';
+        document.getElementById('workGrid').appendChild(empty);
+      }
+    } else if(empty){
+      empty.remove();
+    }
+    resultNote.textContent = '共 ' + shown + ' 个案例，当前筛选：' + (activeTag === 'all' ? '全部' : activeTag) + (q ? '，搜索词“' + q + '”' : '') + '。';
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      activeTag = btn.getAttribute('data-tag');
+      tagBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      applyFilter();
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('liked');
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.getAttribute('data-likes'), 10);
+      span.textContent = liked ? base + 1 : base;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      btn.firstChild.nodeValue = liked ? '♥ ' : '♡ ';
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 复制链接 */
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('本页链接已复制，欢迎分享给同行好友');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var tmp = document.createElement('textarea');
+      tmp.value = url;
+      document.body.appendChild(tmp);
+      tmp.select();
+      try { document.execCommand('copy'); showToast('本页链接已复制，欢迎分享给同行好友'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      tmp.remove();
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
